@@ -26,7 +26,7 @@ with c2:
     st.subheader("2 · Pharma Sales Forecasting")
     st.write("Monthly drug sales 1991–2008, Linear Regression vs seasonal model. *(coming next)*")
     st.subheader("4 · Diabetes Prediction")
-    st.write("KNN classification with adjustable K. *(coming next)*")
+    st.write("KNN risk screening with adjustable K, confusion matrix and elbow chart. **Live** — open from the sidebar.")
 
 st.divider()
 st.markdown(
