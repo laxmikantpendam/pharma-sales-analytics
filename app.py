@@ -21,7 +21,7 @@ with c1:
     st.write("KPIs, regional sales, monthly trend, **expired-stock revenue loss** and distributor ranking.")
     st.caption("Python · SQL · Power BI → Streamlit")
     st.subheader("3 · Cardiac Disease Prediction")
-    st.write("Logistic Regression risk estimate. *(coming next)*")
+    st.write("Logistic Regression heart-disease risk with an adjustable decision threshold. **Live** — open from the sidebar.")
 with c2:
     st.subheader("2 · Pharma Sales Forecasting")
     st.write("Monthly drug sales 1991–2008, Linear Regression vs seasonal model. *(coming next)*")
