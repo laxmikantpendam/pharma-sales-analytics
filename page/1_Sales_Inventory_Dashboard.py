@@ -8,7 +8,7 @@ st.set_page_config(page_title="Pharma Sales & Inventory", page_icon="💊", layo
 
 @st.cache_data
 def load_data():
-    path = Path(__file__).resolve().parent.parent / "data" / "pharma_sales.csv"
+    path = Path(__file__).resolve().parent.parent / "pharma_sales.csv"
     df = pd.read_csv(path, parse_dates=["Date"])
     df["Month"] = df["Date"].dt.to_period("M").dt.to_timestamp()
     df["Expiry_Status"] = pd.cut(
