@@ -1,4 +1,4 @@
-Live DEmo <https://pharma-sales-analytics-c3dgphwdnrvshzvxb79j3b.streamlit.app>
+Live Demo <https://pharma-sales-analytics-c3dgphwdnrvshzvxb79j3b.streamlit.app>
 # pharma-sales-analytics
 End-to-end SQL + Python + Power BI project analyzing pharma sales and inventory risk
 
