@@ -1,6 +1,10 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+import sys
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))
+from hero import hero  # noqa: E402
 from pathlib import Path
 
 st.set_page_config(page_title="Pharma Sales & Inventory", page_icon="💊", layout="wide")
@@ -29,8 +33,7 @@ def inr(x):
 
 df = load_data()
 
-st.title("💊 Pharma Sales & Inventory Analytics")
-st.caption("Simulated data · 2,000 orders · 5 drugs · 5 regions · 4 distributors")
+hero("💊 Pharma Sales & Inventory Analytics", "Simulated data · 2,000 orders · 5 drugs · 5 regions · 4 distributors", "cover_sales.jpg")
 
 # ---------- Filters ----------
 with st.sidebar:

@@ -3,6 +3,10 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+import sys
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))
+from hero import hero  # noqa: E402
 from pathlib import Path
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, recall_score, precision_score
@@ -51,8 +55,7 @@ def p_disease(Xs):
     return model.predict_proba(Xs)[:, list(model.classes_).index(DISEASE_CLASS)]
 
 
-st.title("❤️ Cardiac Disease Prediction — Logistic Regression")
-st.caption("Heart disease dataset · 303 patients · 13 clinical features · Logistic Regression")
+hero("❤️ Cardiac Disease Prediction", "Logistic Regression · Heart disease dataset · 303 patients · 13 clinical features", "cover_cardiac.jpg")
 st.warning("**Educational demo only — not medical advice or a diagnostic tool.** "
            "It shows how a machine-learning model can support risk screening.")
 

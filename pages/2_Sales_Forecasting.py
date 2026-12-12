@@ -4,6 +4,10 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+import sys
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))
+from hero import hero  # noqa: E402
 from pathlib import Path
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -80,8 +84,7 @@ df = load()
 res, preds, split = evaluate()
 test = df.iloc[split:]
 
-st.title("📈 Pharma Sales Forecasting")
-st.caption(f"Monthly drug sales · {df.date.min():%b %Y} to {df.date.max():%b %Y} · {len(df)} months · public dataset")
+hero("📈 Pharma Sales Forecasting", f"Monthly drug sales · {df.date.min():%b %Y} to {df.date.max():%b %Y} · {len(df)} months · public dataset", "cover_forecasting.jpg")
 st.info("**Public demo dataset** (monthly antidiabetic drug sales, Australia). It shows *how* I would forecast "
         "your sales data: spot trend and seasonality, test models on unseen months, then forecast ahead.")
 

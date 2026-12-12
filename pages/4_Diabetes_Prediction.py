@@ -3,6 +3,10 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+import sys
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))
+from hero import hero  # noqa: E402
 from pathlib import Path
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 from sklearn.model_selection import train_test_split
@@ -56,8 +60,7 @@ raw, df, medians, scaler, Xtr, Xte, ytr, yte = prepare()
 errs = elbow()
 best_k = int(np.argmin(errs)) + 1
 
-st.title("🩺 Diabetes Prediction — K-Nearest Neighbors")
-st.caption("Pima Indians Diabetes dataset · 768 patients · 8 clinical features · KNN classifier")
+hero("🩺 Diabetes Prediction", "K-Nearest Neighbors · Pima Indians Diabetes dataset · 768 patients · 8 clinical features", "cover_diabetes.jpg")
 st.warning("**Educational demo only — not medical advice or a diagnostic tool.** "
            "It shows how a machine-learning model can support risk screening.")
 
