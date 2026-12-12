@@ -1,21 +1,15 @@
 import streamlit as st
 from pathlib import Path
 
+from hero import hero
+
 st.set_page_config(page_title="Pharma Analytics Portfolio", page_icon="💊", layout="wide")
 
 HERE = Path(__file__).resolve().parent
 
-
-def img(name):
-    p = HERE / name
-    return str(p) if p.exists() else None
-
-
-if img("cover_banner.jpg"):
-    st.image(img("cover_banner.jpg"), width="stretch")
-
-st.title("💊 Pharma Analytics Portfolio")
-st.caption("Laxmikant Pendam · Data Analyst / Data Scientist · Pharma domain focus")
+hero("💊 Pharma Analytics Portfolio",
+     "Laxmikant Pendam · Data Analyst / Data Scientist · Pharma domain focus",
+     "cover_banner.jpg", height=230)
 
 st.markdown(
     """
@@ -47,12 +41,15 @@ for row in (PROJECTS[:2], PROJECTS[2:]):
     for col, (cover, title, desc, tech, page, label, icon) in zip(cols, row):
         with col:
             with st.container(border=True):
-                if img(cover):
-                    st.image(img(cover), width="stretch")
-                st.subheader(title)
-                st.write(desc)
-                st.caption(tech)
-                st.page_link(page, label=label, icon=icon)
+                c_img, c_txt = st.columns([1, 2.3], vertical_alignment="center")
+                p = HERE / cover
+                if p.exists():
+                    c_img.image(str(p), width="stretch")
+                with c_txt:
+                    st.markdown(f"**{title}**")
+                    st.write(desc)
+                    st.caption(tech)
+                    st.page_link(page, label=label, icon=icon)
 
 st.divider()
 st.markdown(
